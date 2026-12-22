@@ -46,8 +46,8 @@ header {
 header .wrap {width:min(1160px,94%)}
 .bar {min-height:80px;gap:16px}
 .brand {gap:8px;font-size:1.73rem}
-.brand svg {width:42px;transition:transform .3s}
-.brand:hover svg {transform:rotate(-15deg)}
+.brand img {width:48px;height:48px;object-fit:contain;transition:transform .3s}
+.brand:hover img {transform:rotate(-15deg)}
 nav {gap:clamp(16px,2.1vw,34px)}
 nav a {padding:10px 0;position:relative}
 nav a:hover,nav [aria-current],.back:hover {color:var(--blue)}
