@@ -1,92 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personalizado · Llaveros</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personalizado · Llaveros hechos a mano</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900;1000&amp;display=swap">
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-<header class="header">
-  <a href="index.html" class="header-logo">
-    <span class="logo-icon">✦</span>
-    <span class="logo-text">Llaveros</span>
-  </a>
-  <button class="menu-toggle" id="menuToggle">☰</button>
-  <nav class="nav" id="navMenu">
-    <a href="index.html">Inicio</a>
-    <a href="personajes.html">Personajes</a>
-    <a href="comida.html">Comida</a>
-    <a href="animales.html">Animales</a>
-    <a href="personalizado.html">Personalizado</a>
-  </nav>
+<body class="personalizado">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="img/logo-flor.webp" alt="" width="48" height="48">Llaveros</a>
+    <button id="menuToggle" aria-label="Menú" aria-controls="navMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="navMenu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="personajes.html">Personajes</a>
+      <a href="comida.html">Comida</a>
+      <a href="animales.html">Animales</a>
+      <a href="personalizado.html" aria-current="page">Personalizado</a>
+    </nav>
+    <a class="contact" href="https://wa.me/573245453480" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9.5 9.5 0 1 1 4 3l-6 1z"/><path d="M8 8q1 6 8 8" stroke-width="3"/></svg><span>WhatsApp</span></a>
+  </div>
 </header>
-
-<a href="index.html" class="volver">← Volver</a>
-
-<section class="productos-section">
-  <div class="categorias-header">
-    <span class="etiqueta">Personalizado</span>
-    <h2>Crea tu llavero personalizado</h2>
-    <p>Sube una imagen o cuéntanos tu idea y la haremos realidad</p>
+<main class="wrap">
+<a class="back" href="index.html#coleccion">← Volver a la colección</a>
+<section class="custom split">
+  <div class="pitch">
+    <span class="sketch icon-personalizado" aria-hidden="true"></span>
+    <h1>Tu idea en un <em>llavero</em></h1>
+    <p>Cuéntanos qué te gustaría llevar contigo. Por WhatsApp acordamos el diseño, el precio y la entrega.</p>
+    <div class="example">Por ejemplo, “Quiero a mi gato negro con su pañuelo verde y una patita blanca”.</div>
   </div>
-
-  <div class="personalizado-section">
-    <div class="personalizado-info">
-      <p><strong>La imagen no es obligatoria.</strong> Puedes describir tu idea y la haremos realidad.</p>
-    </div>
-
-    <form class="form-personalizado" id="formPersonalizado">
-     
-      <div class="grupo">
-        <label for="tipo">Categoría</label>
-        <select id="tipo">
-          <option value="personaje">Personaje</option>
-          <option value="comida">Comida</option>
-          <option value="animal">Animal</option>
-          <option value="otro">Otro</option>
-        </select>
-      </div>
-      <div class="grupo full-width">
-        <label for="descripcion">Describe tu idea <span class="obligatorio">*</span></label>
-        <textarea id="descripcion" placeholder="Ej: Quiero un llavero de un unicornio con colores pastel..." required></textarea>
-      </div>
-      <div class="grupo full-width">
-        <label for="imagen">Sube una imagen de referencia (opcional)</label>
-        <input type="file" id="imagen" accept="image/*" />
-        <span class="ayuda">Puedes dejar esto vacío y solo escribir tu idea.</span>
-      </div>
-      <div class="grupo full-width">
-        <label for="extra">Detalles extra</label>
-        <input type="text" id="extra" placeholder="Ej: color" />
-      </div>
-      <button type="submit" class="btn-enviar">
-        Enviar pedido por WhatsApp
-      </button>
-    </form>
-  </div>
+  <form id="formPersonalizado">
+    <label for="nombre">Nombre <small>(opcional)</small></label>
+    <input id="nombre" autocomplete="given-name" placeholder="¿Cómo te llamas?">
+    <label for="tipo">Categoría</label>
+    <select id="tipo"><option>Personaje</option><option>Comida</option><option>Animal</option><option>Otro</option></select>
+    <label for="descripcion">Describe tu idea</label>
+    <textarea id="descripcion" required placeholder="¿Qué figura quieres y cómo la imaginas?"></textarea>
+    <label for="extra">Detalles extra <small>(opcional)</small></label>
+    <input id="extra" placeholder="Colores, iniciales o cantidad">
+    <label for="imagen">Imagen de referencia <small>(opcional)</small></label>
+    <input type="file" id="imagen" accept="image/*" aria-describedby="ayuda">
+    <img id="preview" hidden alt="Vista previa de tu referencia">
+    <small id="ayuda">La vista previa es privada. Adjunta la foto en el chat de WhatsApp.</small>
+    <button class="primary"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9.5 9.5 0 1 1 4 3l-6 1z"/><path d="M8 8q1 6 8 8" stroke-width="3"/></svg> Consultar por WhatsApp</button>
+  </form>
 </section>
-
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-section">
-      <h3>✦ Llaveros</h3>
-      <p>Diseños divertidos y coloridos, hechos a mano con mucho cariño.</p>
-    </div>
-    <div class="footer-section">
-      <h3>Contacto</h3>
-      <p>WhatsApp: +57 324 5453480</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Llaveros - Todos los derechos reservados</p>
+</main>
+<footer>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="img/logo-flor.webp" alt="" width="48" height="48">Llaveros</a>
+    <span>© 2026 Llaveros · Hechos a mano con cariño</span>
+    <a href="https://wa.me/573245453480">+57 324 545 3480</a>
   </div>
 </footer>
 
-<a href="https://wa.me/573245453480" class="whatsapp" target="_blank">💬</a>
-
-<script src="script.js"></script>
 </body>
 </html>
