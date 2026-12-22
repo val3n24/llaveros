@@ -1,0 +1,14 @@
+# Documentos personales
+*.docx
+*.pptx
+*.deb
+/data.yaml
+
+# Variables de entorno
+.env
+.env.*
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
