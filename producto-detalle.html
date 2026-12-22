@@ -1,112 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detalle del Producto · Llaveros</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle del producto · Llaveros hechos a mano</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900;1000&amp;display=swap">
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-<header class="header">
-  <a href="index.html" class="header-logo">
-    <span class="logo-icon">✦</span>
-    <span class="logo-text">Llaveros</span>
-  </a>
-  <button class="menu-toggle" id="menuToggle">☰</button>
-  <nav class="nav" id="navMenu">
-    <a href="index.html">Inicio</a>
-    <a href="personajes.html">Personajes</a>
-    <a href="comida.html">Comida</a>
-    <a href="animales.html">Animales</a>
-    <a href="personalizado.html">Personalizado</a>
-  </nav>
+<body class="producto-detalle">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 43 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="10" r="8"/><path fill="#ffda56" d="M19 12Q22 8 25 13L28 19 36 21Q41 22 37 27L32 32 33 40Q33 44 28 42L21 38 13 42Q8 44 9 38L10 31 4 25Q1 20 7 20L15 19Z"/><path d="M16 26v1m10-1v1m-8 3q3 4 6 0"/></svg>Llaveros</a>
+    <button id="menuToggle" aria-label="Menú" aria-controls="navMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="navMenu" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="personajes.html">Personajes</a>
+      <a href="comida.html">Comida</a>
+      <a href="animales.html">Animales</a>
+      <a href="personalizado.html">Personalizado</a>
+    </nav>
+    <a class="contact" href="https://wa.me/573245453480" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9.5 9.5 0 1 1 4 3l-6 1z"/><path d="M8 8q1 6 8 8" stroke-width="3"/></svg><span>WhatsApp</span></a>
+  </div>
 </header>
-
-<!-- DETALLE DEL PRODUCTO -->
-<section class="detalle-container">
-  <a href="javascript:history.back()" class="volver">← Volver</a>
-
-  <div class="detalle-producto">
-    <!-- IMAGEN -->
-    <div class="detalle-imagen">
-      <div class="imagen-principal-container">
-        <img alt="Producto" id="producto-imagen" />
-      </div>
-      <div class="miniaturas-horizontales" id="miniaturas-container">
-        <!-- Miniaturas generadas por JS -->
+<main class="wrap">
+<a class="back" href="index.html#coleccion">← Volver a la colección</a>
+<section class="split" id="detail">
+  <div class="gallery">
+    <div class="photo"><img id="producto-imagen" alt=""></div>
+    <div id="miniaturas-container" aria-label="Vistas del producto"></div>
+  </div>
+  <div class="order">
+    <span class="eyebrow">✦ Hecho a mano</span>
+    <h1 id="producto-nombre">Llavero</h1>
+    <p id="producto-precio"></p>
+    <div id="variants">
+      <h3 id="variantTitle">Elige el color</h3>
+      <div id="colores-container"></div>
+    </div>
+    <div class="row">
+      <label for="cantidad">Cantidad</label>
+      <div class="stepper">
+        <button id="minus" aria-label="Quitar una unidad">−</button>
+        <input type="number" id="cantidad" value="1" min="1" max="10" readonly>
+        <button id="plus" aria-label="Añadir una unidad">+</button>
       </div>
     </div>
-
-    <!-- INFORMACIÓN -->
-    <div class="detalle-info">
-      <h1 id="producto-nombre">Llavero</h1>
-      
-      <div class="precio" id="producto-precio">$0</div>
-
-      <!-- SELECTOR DE COLOR (obligatorio para el cliente) -->
-      <div class="selector-color">
-        <h3>Elige el color: <span class="obligatorio">*</span></h3>
-        <div class="colores" id="colores-container">
-          <!-- Colores generados por JS -->
-        </div>
-        <p class="seleccionado-texto" id="color-seleccionado-texto">Color seleccionado: <span>Ninguno</span></p>
-      </div>
-
-      <!-- CANTIDAD -->
-      <div class="cantidad-selector">
-        <h3>Cantidad:</h3>
-        <div class="cantidad-control">
-          <button class="cantidad-btn" onclick="cambiarCantidad(-1)">−</button>
-          <input type="number" id="cantidad" value="1" min="1" max="10" readonly />
-          <button class="cantidad-btn" onclick="cambiarCantidad(1)">+</button>
-        </div>
-      </div>
-
-      <!-- TOTAL -->
-      <div class="total-precio">
-        <h3>Total:</h3>
-        <div class="total-monto" id="total-monto">$0</div>
-      </div>
-
-      <!-- NOTA ADICIONAL (opcional) -->
-      <div class="nota-adicional">
-        <h3>Nota adicional <span style="color:#999; font-weight:400; font-size:0.85rem;">(opcional)</span></h3>
-        <textarea id="nota-adicional" placeholder="Ej: ¿Tienen este diseño en otro color? / etc."></textarea>
-        <span class="ayuda">💡 Puedes escribir aquí cualquier indicación especial para tu pedido.</span>
-      </div>
-
-      <!-- BOTÓN COMPRAR -->
-      <button class="btn-comprar" onclick="enviarWhatsApp()">🛒 Comprar Ahora</button>
-    </div>
+    <label for="nota-adicional">Nota para el pedido <small>(opcional)</small></label>
+    <textarea id="nota-adicional" placeholder="¿Quieres pedir algún detalle especial?"></textarea>
+    <div class="row total">Total <strong id="total-monto" aria-live="polite"></strong></div>
+    <button class="primary" id="buy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a9.5 9.5 0 1 1 4 3l-6 1z"/><path d="M8 8q1 6 8 8" stroke-width="3"/></svg> Pedir por WhatsApp</button>
+    <small>Confirma la disponibilidad, el pago y la entrega en el chat.</small>
   </div>
 </section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-content">
-    <div class="footer-section">
-      <h3>✦ Llaveros</h3>
-      <p>Diseños divertidos y coloridos, hechos a mano con mucho cariño.</p>
-    </div>
-    <div class="footer-section">
-      <h3>Contacto</h3>
-      <p>WhatsApp: +57 324 5453480</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; 2026 Llaveros - Todos los derechos reservados</p>
+<h1 hidden id="missing">Producto no encontrado</h1>
+</main>
+<footer>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><svg aria-hidden="true" viewBox="0 0 43 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="10" r="8"/><path fill="#ffda56" d="M19 12Q22 8 25 13L28 19 36 21Q41 22 37 27L32 32 33 40Q33 44 28 42L21 38 13 42Q8 44 9 38L10 31 4 25Q1 20 7 20L15 19Z"/><path d="M16 26v1m10-1v1m-8 3q3 4 6 0"/></svg>Llaveros</a>
+    <span>© 2026 Llaveros · Hechos a mano con cariño</span>
+    <a href="https://wa.me/573245453480">+57 324 545 3480</a>
   </div>
 </footer>
-
-<!-- WHATSAPP -->
-<a href="https://wa.me/573245453480" class="whatsapp" target="_blank">💬</a>
-
 <script>
-// ============================================================
-// MAPA DE COLORES
-// ============================================================
 const colorMap = {
   'Rosa': '#ff6b9d',
   'Morado': '#a66cff',
@@ -127,7 +83,7 @@ const colorMap = {
   'Lila': '#b39ddb',
   'Dorado': '#ffd700',
   'Marrón': '#8d6e63',
-  'Kiwi': '#8d6e63',
+  'Kiwi': '#a4cc51',
   'Beige': '#f5e6d3',
   'Chocolate': '#6d4c41'
 };
@@ -148,7 +104,7 @@ const productosData = {
   ]
   },
     'spider': {
-    nombre: 'SpiderMan',
+    nombre: 'Spider-Man',
     precio: 10000,
     colores: [], 
     imagenes: [
@@ -164,7 +120,7 @@ const productosData = {
   ]
   },
   'Capitan America': {
-    nombre: 'Capitan America',
+    nombre: 'Capitán América',
     precio: 10000,
     colores: [], 
     imagenes: [
@@ -190,7 +146,7 @@ const productosData = {
     'jorge': {
     nombre: 'Jorge',
     precio: 10000,
-    colores: [''], 
+    colores: [], 
     imagenes: [
         'img/jorge.jpg'
   ]
@@ -268,7 +224,7 @@ const productosData = {
   ]
   },
    'rana': {
-    nombre: 'Rana',
+    nombre: 'Ranita',
     precio: 10000,
     colores: [],
     imagenes: [
@@ -316,164 +272,86 @@ const productosData = {
 // ============================================================
 // LÓGICA DEL DETALLE
 // ============================================================
-let productoActual = null;
-let colorSeleccionado = '';
-let cantidad = 1;
 
-function cargarProducto() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const productoKey = urlParams.get('producto');
+const byId = id => document.getElementById(id);
+const key = new URLSearchParams(location.search).get('producto');
+const money = value => '$' + value.toLocaleString('es-CO') + ' COP';
 
-  if (!productoKey || !productosData[productoKey]) {
-    document.getElementById('producto-nombre').textContent = 'Producto no encontrado';
-    document.getElementById('producto-precio').textContent = '$0';
-    return;
-  }
+function showProduct(product) {
+  const {nombre, imagenes, colores, precio} = product;
+  let selected = 0;
+  let quantity = 1;
+  const photo = byId('producto-imagen');
+  const thumbs = byId('miniaturas-container');
+  const options = byId('colores-container');
+  document.title = nombre + ' · Llaveros';
+  byId('producto-nombre').textContent = nombre;
+  byId('producto-precio').textContent = money(precio);
+  byId('variants').hidden = !colores.length;
+  if (key === 'frutas') byId('variantTitle').textContent = 'Elige la fruta';
 
-  const data = productosData[productoKey];
-  productoActual = { ...data, key: productoKey };
-
-  document.getElementById('producto-nombre').textContent = data.nombre;
-  document.getElementById('producto-precio').textContent = '$' + data.precio.toLocaleString();
-
-  // Cargar colores (si hay)
-  if (data.colores && data.colores.length > 0) {
-    cargarColores(data.colores);
-    // Seleccionar el primer color por defecto
-    const primerBoton = document.querySelector('.color-btn');
-    if (primerBoton) {
-      primerBoton.click();
+  function select(index) {
+    selected = index;
+    photo.src = imagenes[index];
+    photo.alt = [nombre, colores[index]].filter(Boolean).join(' · ');
+    for (const container of [thumbs, options]) {
+      Array.from(container.children).forEach((button, i) =>
+        button.setAttribute('aria-pressed', String(index === i)));
     }
-  } else {
-    // Ocultar el selector de color si no hay colores
-    document.querySelector('.selector-color').style.display = 'none';
-    colorSeleccionado = 'Sin color';
   }
 
-  // Cargar imágenes
-  if (data.imagenes && data.imagenes.length > 0) {
-    document.getElementById('producto-imagen').src = data.imagenes[0];
-    cargarMiniaturas(data.imagenes);
-  }
-
-  actualizarTotal();
-}
-
-function cargarColores(colores) {
-  const container = document.getElementById('colores-container');
-  container.innerHTML = '';
-
-  colores.forEach(color => {
-    const btn = document.createElement('button');
-    btn.className = 'color-btn';
-    btn.setAttribute('data-color', color);
-
-    const muestra = document.createElement('span');
-    muestra.className = 'color-muestra';
-    const colorHex = colorMap[color] || '#cccccc';
-    muestra.style.background = colorHex;
-    if (color === 'Blanco') muestra.style.border = '1px solid #ddd';
-
-    const text = document.createTextNode(' ' + color);
-
-    btn.appendChild(muestra);
-    btn.appendChild(text);
-    btn.onclick = () => seleccionarColor(color, btn);
-
-    container.appendChild(btn);
+  imagenes.forEach((src, i) => {
+    if (imagenes.length === 1) return;
+    const thumb = document.createElement('button');
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = colores[i] || 'Vista ' + (i + 1);
+    thumb.append(img);
+    thumb.onclick = () => select(i);
+    thumbs.append(thumb);
   });
-}
-
-function seleccionarColor(color, boton) {
-  colorSeleccionado = color;
-
-  document.getElementById('color-seleccionado-texto').innerHTML = 'Color seleccionado: <span style="color: ' + (colorMap[color] || '#333') + '; font-weight: bold;">' + color + '</span>';
-
-  document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('active'));
-  boton.classList.add('active');
-
-  // Si el producto tiene imágenes específicas por color, podrías cambiarlas aquí
-}
-
-function cargarMiniaturas(imagenes) {
-  const container = document.getElementById('miniaturas-container');
-  container.innerHTML = '';
-
-  imagenes.forEach((img, index) => {
-    const miniatura = document.createElement('div');
-    miniatura.className = 'miniatura-horizontal';
-    if (index === 0) miniatura.classList.add('activa');
-
-    const imgElement = document.createElement('img');
-    imgElement.src = img;
-    imgElement.alt = 'Vista ' + (index + 1);
-
-    miniatura.appendChild(imgElement);
-    miniatura.onclick = () => cambiarImagenPrincipal(img, miniatura);
-    container.appendChild(miniatura);
+  colores.forEach((name, i) => {
+    const button = document.createElement('button');
+    const swatch = document.createElement('span');
+    swatch.style.background = colorMap[name];
+    button.append(swatch, name);
+    button.onclick = () => select(i);
+    options.append(button);
   });
+  select(0);
+
+  function change(delta) {
+    quantity = Math.max(1, Math.min(10, quantity + delta));
+    byId('cantidad').value = quantity;
+    byId('minus').disabled = quantity === 1;
+    byId('plus').disabled = quantity === 10;
+    byId('total-monto').textContent = money(quantity * precio);
+  }
+  byId('minus').onclick = () => change(-1);
+  byId('plus').onclick = () => change(1);
+  change(0);
+
+  byId('buy').onclick = () => {
+    const note = byId('nota-adicional').value.trim();
+    const message = [
+      'Hola, me interesa el llavero de ' + nombre + '.',
+      colores[selected] && 'Variante: ' + colores[selected],
+      'Cantidad: ' + quantity,
+      'Precio por unidad: ' + money(precio),
+      'Total: ' + money(precio * quantity),
+      note && 'Nota: ' + note,
+      '¿Me confirmas la disponibilidad y las formas de pago?'
+    ].filter(Boolean).join('\n');
+    window.open('https://wa.me/573245453480?text=' + encodeURIComponent(message), '_blank', 'noopener');
+  };
 }
 
-function cambiarImagenPrincipal(nuevaImagen, miniaturaSeleccionada) {
-  document.getElementById('producto-imagen').src = nuevaImagen;
-  document.querySelectorAll('.miniatura-horizontal').forEach(m => m.classList.remove('activa'));
-  miniaturaSeleccionada.classList.add('activa');
+if (Object.prototype.hasOwnProperty.call(productosData, key)) {
+  showProduct(productosData[key]);
+} else {
+  byId('detail').hidden = true;
+  byId('missing').hidden = false;
 }
-
-function cambiarCantidad(delta) {
-  let nuevaCantidad = cantidad + delta;
-  if (nuevaCantidad >= 1 && nuevaCantidad <= 10) {
-    cantidad = nuevaCantidad;
-    document.getElementById('cantidad').value = cantidad;
-    actualizarTotal();
-  }
-}
-
-function actualizarTotal() {
-  if (productoActual) {
-    const total = productoActual.precio * cantidad;
-    document.getElementById('total-monto').textContent = '$' + total.toLocaleString();
-  }
-}
-
-function enviarWhatsApp() {
-  if (!productoActual) return;
-
-  // Si el producto tiene colores y no se ha seleccionado ninguno
-  if (productoActual.colores && productoActual.colores.length > 0 && !colorSeleccionado) {
-    alert('⚠️ Por favor, selecciona un color para el producto.');
-    return;
-  }
-
-  const total = productoActual.precio * cantidad;
-  const nota = document.getElementById('nota-adicional').value.trim();
-
-  let mensaje =
-    'Hola, me interesa comprar:\n\n' +
-    '📌 Producto: ' + productoActual.nombre + '\n';
-
-  if (colorSeleccionado && colorSeleccionado !== 'Sin color') {
-    mensaje += '🎨 Color: ' + colorSeleccionado + '\n';
-  }
-
-  mensaje +=
-    '📦 Cantidad: ' + cantidad + '\n' +
-    '💰 Precio unitario: $' + productoActual.precio.toLocaleString() + '\n' +
-    '💵 Total: $' + total.toLocaleString();
-
-  if (nota) {
-    mensaje += '\n\n📝 Nota: ' + nota;
-  }
-
-  mensaje += '\n\n¿Podrían darme más información sobre disponibilidad y formas de pago?';
-
-  const urlWhatsApp = 'https://wa.me/573245453480?text=' + encodeURIComponent(mensaje);
-  window.open(urlWhatsApp, '_blank');
-}
-
-// Cargar al inicio
-document.addEventListener('DOMContentLoaded', cargarProducto);
 </script>
-
 </body>
 </html>
